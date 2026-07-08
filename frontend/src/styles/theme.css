@@ -1,0 +1,70 @@
+:root {
+  /* Paleta — bancada de instrumento / papel de grade de laboratório */
+  --bg: #eef1ef;
+  --bg-panel: #e3e9e6;
+  --ink: #10231c;
+  --ink-soft: #52655e;
+  --grid-line: #b9c7c1;
+
+  --accent-pass: #1f7a5c;
+  --accent-fail: #b4432b;
+  --accent-pending: #a67a1e;
+  --accent-trace: #2d6e8e;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--bg);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-trace);
+  outline-offset: 2px;
+}
+
+input, select {
+  font-family: var(--font-mono);
+  background: #fff;
+  border: 1px solid var(--grid-line);
+  border-radius: var(--radius);
+  padding: 7px 9px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

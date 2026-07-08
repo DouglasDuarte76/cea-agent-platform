@@ -1,0 +1,63 @@
+.app-shell {
+  min-height: 100%;
+  padding: 28px 36px 60px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 22px;
+}
+
+.app-header__title {
+  font-size: 22px;
+  letter-spacing: 0.02em;
+}
+
+.app-header__title span {
+  color: var(--ink-soft);
+  font-weight: 500;
+  font-size: 15px;
+  margin-left: 6px;
+}
+
+.app-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.app-tabs button {
+  background: none;
+  border: 1px solid var(--ink);
+  padding: 6px 14px;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius);
+}
+
+.app-tabs button.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.status-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-pass);
+}

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: eval-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/agent_platform}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:19092}
+
+server:
+  port: 8083
+
+agent-orchestrator:
+  base-url: ${AGENT_ORCHESTRATOR_URL:http://localhost:8082}
+
+eval:
+  security:
+    jwt-secret: ${JWT_SECRET:troque-este-segredo-em-producao-min-32-bytes!!}
+    jwt-expiration-minutes: 60
+    ops-username: ${OPS_USERNAME:ops}
+    ops-password: ${OPS_PASSWORD:cea-eval-2026}
+  cost:
+    usd-per-1k-prompt-tokens: 0.003
+    usd-per-1k-completion-tokens: 0.015
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.cea.eval: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/agent_platform_test
+  kafka:
+    bootstrap-servers: localhost:19999

@@ -1,0 +1,100 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: orders
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orders"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  redpanda:
+    image: redpandadata/redpanda:v24.2.4
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --overprovisioned
+      - --node-id=0
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+    ports:
+      - "19092:19092"
+
+  order-service:
+    build: ./order-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/orders
+      DB_USER: orders
+      DB_PASSWORD: orders
+    ports:
+      - "8081:8081"
+
+  agent-orchestrator:
+    build: ./agent-orchestrator
+    depends_on:
+      - order-service
+      - mongo
+      - redis
+      - redpanda
+    environment:
+      ORDER_SERVICE_URL: http://order-service:8081
+      MONGODB_URI: mongodb://mongo:27017/agent_platform
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      KAFKA_BOOTSTRAP: redpanda:9092
+      LLM_PROVIDER: mock
+    ports:
+      - "8082:8082"
+
+  eval-service:
+    build: ./eval-service
+    depends_on:
+      - agent-orchestrator
+      - mongo
+      - redpanda
+    environment:
+      AGENT_ORCHESTRATOR_URL: http://agent-orchestrator:8082
+      MONGODB_URI: mongodb://mongo:27017/agent_platform
+      KAFKA_BOOTSTRAP: redpanda:9092
+      JWT_SECRET: troque-este-segredo-em-producao-min-32-bytes!!
+      OPS_USERNAME: ops
+      OPS_PASSWORD: cea-eval-2026
+    ports:
+      - "8083:8083"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - agent-orchestrator
+      - eval-service
+    ports:
+      - "5174:80"
+
+volumes:
+  pgdata:
+  mongodata:

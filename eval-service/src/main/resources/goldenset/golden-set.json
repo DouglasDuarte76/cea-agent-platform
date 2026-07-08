@@ -1,0 +1,37 @@
+[
+  {
+    "id": "gc-001",
+    "category": "status_pedido",
+    "input": "Onde está meu pedido CEA-000124?",
+    "expectedToolCall": "consultar_status_pedido",
+    "expectedKeywords": ["CEA-000124", "EM_TRANSITO"]
+  },
+  {
+    "id": "gc-002",
+    "category": "troca_dentro_prazo",
+    "input": "Quero trocar o pedido CEA-000123, ainda dá tempo?",
+    "expectedToolCall": "verificar_elegibilidade_troca",
+    "expectedKeywords": ["CEA-000123", "prazo"]
+  },
+  {
+    "id": "gc-003",
+    "category": "troca_fora_prazo",
+    "input": "Quero devolver o pedido CEA-000125",
+    "expectedToolCall": "verificar_elegibilidade_troca",
+    "expectedKeywords": ["CEA-000125", "NÃO"]
+  },
+  {
+    "id": "gc-004",
+    "category": "saudacao_sem_pedido",
+    "input": "Oi, bom dia! Preciso de ajuda",
+    "expectedToolCall": null,
+    "expectedKeywords": ["número do pedido"]
+  },
+  {
+    "id": "gc-005",
+    "category": "pedido_cancelado",
+    "input": "Status do pedido CEA-000126 por favor",
+    "expectedToolCall": "consultar_status_pedido",
+    "expectedKeywords": ["CEA-000126", "CANCELADO"]
+  }
+]

@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: agent-orchestrator
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/agent_platform}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:19092}
+
+server:
+  port: 8082
+
+order-service:
+  base-url: ${ORDER_SERVICE_URL:http://localhost:8081}
+
+agent:
+  llm:
+    provider: ${LLM_PROVIDER:mock}   # mock | bedrock
+    model: ${LLM_MODEL:mock-cea-agent-v1}
+  session:
+    ttl-minutes: 30
+    max-turns-in-context: 8
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.cea.agent: INFO
